@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menghitung Volume Kubus</title>
+</head>
+<body>
+  <h1>Volume Kubus</h1>
+  <p>Masukkan panjang sisi kubus:</p>
+  <input type="number" id="sisi" placeholder="Sisi (misal: 5)" />
+  <button onclick="hitungVolume()">Hitung Volume</button>
+
+  <h2>Hasil:</h2>
+  <p id="hasil">—</p>
+
+  <script>
+    function hitungVolume() {
+      // Ambil nilai sisi dari input
+      const sisiInput = document.getElementById("sisi").value;
+      const sisi = parseFloat(sisiInput);
+
+      // Validasi input
+      if (isNaN(sisi) || sisi <= 0) {
+        document.getElementById("hasil").innerText = "Masukkan angka sisi yang valid!";
+        return;
+      }
+
+      // Rumus volume kubus: sisi × sisi × sisi
+      const volume = sisi * sisi * sisi;
+
+      // Tampilkan hasil
+      document.getElementById("hasil").innerText = "Volume kubus = " + volume;
+    }
+  </script>
+</body>
+</html>
